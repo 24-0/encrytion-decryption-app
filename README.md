@@ -132,10 +132,10 @@ python -m pytest -v
 - RSA key exchange and secure file sharing
 - Password generator, automatic cleanup of old output files, Argon2id key derivation
 
-## Screenshots
+## screenshots
 
 _Add screenshots of the Dashboard, Encrypt, Decrypt and History pages here before submitting._
 
 ## Author
 
-Your Name
+Yash

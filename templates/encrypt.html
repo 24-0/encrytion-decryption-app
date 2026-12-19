@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Encrypt · CipherVault{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <h1 class="h3 mb-3">Encrypt a file</h1>
+  <div class="card"><div class="card-body">
+    <form method="post" enctype="multipart/form-data" autocomplete="off" id="enc-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="mb-3">
+        <label class="form-label" for="file">Select file</label>
+        <input class="form-control" type="file" id="file" name="file" required>
+        <div class="form-text">Maximum 25 MB.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password"
+               minlength="{{ min_len }}" required autocomplete="new-password">
+        <div class="strength mt-2"><div class="strength-bar" id="strength-bar"></div></div>
+        <div class="form-text" id="strength-text">At least {{ min_len }} characters. Longer is stronger.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="confirm_password">Confirm password</label>
+        <input class="form-control" type="password" id="confirm_password" name="confirm_password"
+               required autocomplete="new-password">
+      </div>
+      <div class="alert alert-warning small">
+        <strong>There is no password recovery.</strong> If you forget it, the file cannot be restored.
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Encrypt</button>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

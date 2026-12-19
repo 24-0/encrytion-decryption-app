@@ -1,0 +1,14 @@
+:root { --brand: #1f4e79; --brand-dark: #153754; }
+body { background: #f4f6f9; }
+.app-nav { background: var(--brand-dark); }
+.btn-primary { background: var(--brand); border-color: var(--brand); }
+.btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn-outline-primary { color: var(--brand); border-color: var(--brand); }
+.btn-outline-primary:hover { background: var(--brand); border-color: var(--brand); }
+a { color: var(--brand); }
+.card { border: 1px solid #e3e8ef; border-radius: 10px; box-shadow: 0 1px 2px rgba(16,24,40,.05); }
+.card-header { background: #fff; }
+.stat-card .stat-label { color: #667085; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.stat-card .stat-value { font-size: 2.2rem; font-weight: 700; color: var(--brand-dark); }
+.strength { height: 6px; background: #e9edf3; border-radius: 3px; overflow: hidden; }
+.strength-bar { height: 100%; width: 0; transition: width .2s, background .2s; }

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}History · CipherVault{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Activity history</h1>
+<div class="card">
+  {% if ops %}
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead><tr>
+        <th>#</th><th>Operation</th><th>Original file</th><th>Encrypted file</th>
+        <th>Size</th><th>Algorithm</th><th>Status</th><th>When (UTC)</th><th></th>
+      </tr></thead>
+      <tbody>
+      {% for op in ops %}
+        <tr>
+          <td>{{ op.id }}</td>
+          <td>{{ op.operation_type }}</td>
+          <td>{{ op.original_filename or '—' }}</td>
+          <td>{{ op.encrypted_filename or '—' }}</td>
+          <td>{{ '{:,}'.format(op.file_size or 0) }} B</td>
+          <td>{{ op.algorithm }}</td>
+          <td><span class="badge text-bg-{{ 'success' if op.operation_status == 'Success' else 'danger' }}">{{ op.operation_status }}</span></td>
+          <td>{{ op.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td>{% if op.operation_status == 'Success' %}<a href="{{ url_for('download', op_id=op.id) }}">Download</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card-body text-muted">Nothing here yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

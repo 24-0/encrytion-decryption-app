@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Decrypt · CipherVault{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <h1 class="h3 mb-3">Decrypt a file</h1>
+  <div class="card"><div class="card-body">
+    <form method="post" enctype="multipart/form-data" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="mb-3">
+        <label class="form-label" for="file">Select encrypted file (.enc)</label>
+        <input class="form-control" type="file" id="file" name="file" accept=".enc" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password" required
+               autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary w-100" type="submit">Decrypt</button>
+    </form>
+  </div></div>
+  <p class="text-muted small mt-3">
+    If the password is wrong or the file was modified, decryption fails and no output file is created.
+  </p>
+</div></div>
+{% endblock %}

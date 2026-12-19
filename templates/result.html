@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Done · CipherVault{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-6">
+  <div class="card text-center"><div class="card-body py-5">
+    <div class="display-5 mb-2">&#9989;</div>
+    <h1 class="h4">{{ 'Encryption' if op.operation_type == 'Encrypt' else 'Decryption' }} complete</h1>
+    <p class="text-muted mb-1">
+      {% if op.operation_type == 'Encrypt' %}{{ op.original_filename }} &rarr; {{ op.encrypted_filename }}
+      {% else %}{{ op.encrypted_filename }} &rarr; {{ op.original_filename }}{% endif %}
+    </p>
+    <p class="text-muted small">{{ '{:,}'.format(op.file_size) }} bytes &middot; {{ op.algorithm }}</p>
+    <a class="btn btn-primary" href="{{ url_for('download', op_id=op.id) }}">
+      Download {{ 'encrypted' if op.operation_type == 'Encrypt' else 'decrypted' }} file</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Back to dashboard</a>
+  </div></div>
+</div></div>
+{% endblock %}

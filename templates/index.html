@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CipherVault{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <div>
+    <h1 class="h3 mb-1">Dashboard</h1>
+    <p class="text-muted mb-0">Protect files with password-based AES-256-GCM encryption.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('encrypt') }}">Encrypt File</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('decrypt') }}">Decrypt File</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body">
+    <div class="stat-label">Files encrypted</div><div class="stat-value">{{ stats.encrypted }}</div>
+  </div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body">
+    <div class="stat-label">Files decrypted</div><div class="stat-value">{{ stats.decrypted }}</div>
+  </div></div></div>
+  <div class="col-md-4"><div class="card stat-card"><div class="card-body">
+    <div class="stat-label">Failed attempts</div><div class="stat-value text-danger">{{ stats.failed }}</div>
+  </div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">Recent activity</span>
+    <a href="{{ url_for('history') }}" class="small">View all</a>
+  </div>
+  {% if recent %}
+  <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+      <thead><tr><th>Operation</th><th>File</th><th>Status</th><th>When (UTC)</th></tr></thead>
+      <tbody>
+      {% for op in recent %}
+        <tr>
+          <td>{{ op.operation_type }}</td>
+          <td>{{ op.original_filename or op.encrypted_filename or '—' }}</td>
+          <td><span class="badge text-bg-{{ 'success' if op.operation_status == 'Success' else 'danger' }}">{{ op.operation_status }}</span></td>
+          <td>{{ op.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="card-body text-muted">No activity yet. Encrypt your first file to get started.</div>
+  {% endif %}
+</div>
+{% endblock %}
